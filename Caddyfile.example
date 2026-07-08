@@ -1,0 +1,17 @@
+# Caddyfile.example — reverse proxy + HTTPS tự động cho prod.
+# Copy -> Caddyfile, đổi domain, rồi bật service `caddy` trong docker-compose.prod.yml.
+# Caddy tự xin chứng chỉ Let's Encrypt cho domain thật.
+
+your-domain.com {
+	encode gzip zstd
+
+	# API -> backend
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	# Còn lại -> frontend (static build hoặc dev server)
+	handle {
+		reverse_proxy frontend:5173
+	}
+}

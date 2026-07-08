@@ -1,0 +1,32 @@
+# docker-compose.prod.yml — PLACEHOLDER cho production.
+# Dùng chung với file dev qua override:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Khác biệt chính so với dev (TODO điền khi deploy thật):
+#   - Bỏ bind mount & --reload (dùng image đã build, code cố định).
+#   - Backend chạy nhiều worker: uvicorn ... --workers N  (hoặc gunicorn).
+#   - Frontend: build tĩnh, phục vụ qua Caddy/nginx thay vì `npm run dev`.
+#   - Thêm service `caddy` làm reverse proxy + TLS (xem Caddyfile.example).
+#   - db/redis: không mở port ra ngoài, chỉ nội bộ mạng docker.
+services:
+
+  backend:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+    volumes: []
+    restart: unless-stopped
+
+  worker:
+    volumes: []
+    restart: unless-stopped
+
+  # caddy:
+  #   image: caddy:2-alpine
+  #   ports: ["80:80", "443:443"]
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #   depends_on: [backend, frontend]
+  #   restart: unless-stopped
+
+# volumes:
+#   caddy_data:

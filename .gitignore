@@ -1,0 +1,41 @@
+# === Môi trường / Secrets (KHÔNG BAO GIỜ commit) ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# === Python ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# === Node / Frontend ===
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# === Database / dữ liệu cục bộ ===
+*.sqlite3
+*.db
+/data/
+/pgdata/
+
+# === IDE / OS ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# === AI tools logs (giữ config, bỏ log) ===
+.ai-log/
+.claude/*.local.*

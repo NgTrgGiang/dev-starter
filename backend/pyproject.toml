@@ -1,0 +1,57 @@
+[project]
+name = "app"                     # TODO: đổi tên project
+version = "0.1.0"
+description = "Backend cho <tên dự án>"
+requires-python = ">=3.11"
+
+dependencies = [
+    # --- API ---
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",       # nhận file upload
+    "pydantic[email]>=2.7",
+    "pydantic-settings>=2.3",        # đọc config từ .env
+    "python-dotenv>=1.0",
+    # --- Database ---
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.1",          # driver Postgres
+    "pgvector>=0.3",                 # cột vector cho semantic search
+    # --- Auth (JWT tự host) ---
+    "pyjwt>=2.9",
+    "bcrypt>=4.1",
+    # --- LLM (bật provider bạn dùng) ---
+    "anthropic>=0.30",
+    # "openai>=1.30",
+    # --- Async job ---
+    "arq>=0.26",                     # worker + Redis
+    # --- Tiện ích ---
+    "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]   # lỗi cú pháp, import order, nâng cấp cú pháp, bug phổ biến
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+# --- Build (để `uv sync` / pip install -e . nhận diện package `app`) ---
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

@@ -1,0 +1,2 @@
+# Thư mục chứa các file migration do Alembic sinh. Giữ trống ban đầu.
+# Tạo migration đầu tiên sau khi có model:  make revision m="init schema"
